@@ -16,9 +16,9 @@
 		"format:check": "biome format .",
 		"check": "biome check .",
 		"check:fix": "biome check --write .",
-		"test": "jest",
-		"test:watch": "jest --watch",
-		"test:cov": "jest --coverage --collectCoverageFrom='src/**/*.{ts,tsx}'",
+		"test": "NODE_OPTIONS=--experimental-vm-modules jest",
+		"test:watch": "NODE_OPTIONS=--experimental-vm-modules jest --watch",
+		"test:cov": "NODE_OPTIONS=--experimental-vm-modules jest --coverage --collectCoverageFrom='src/**/*.{ts,tsx}'",
 		"prepublishOnly": "npm run build",
 		"prepare": "husky"
 	},
@@ -43,7 +43,7 @@
 		"discord.js": "^14.27.0"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "^2.5.12",
+		"@biomejs/biome": "^2.6.12",
 		"@commitlint/cli": "^21.2.2",
 		"@commitlint/config-conventional": "^21.2.2",
 		"@nestjs/cli": "^12.0.0",
@@ -63,7 +63,7 @@
 		"ts-loader": "^9.6.2",
 		"ts-node": "^10.9.2",
 		"tsconfig-paths": "^4.2.0",
-		"typescript": "^7.0.2"
+		"typescript": "^6.0.3"
 	},
 	"peerDependencies": {
 		"@nestjs/common": "^10.0.0 || ^11.0.0",
@@ -102,5 +102,11 @@
 		"README.md",
 		"LICENSE.md"
 	],
-	"license": "MIT"
+	"license": "MIT",
+	"overrides": {
+		"glob@^10.0.0": "^14.0.6",
+		"glob@^13.0.0": "^14.0.6",
+		"minimatch@^9.0.0": "^11.0.27",
+		"minimatch@^10.0.0": "^11.0.27"
+	}
 }
