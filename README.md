@@ -40,6 +40,12 @@
 npm install nest-pingbot
 ```
 
+Supports NestJS 10, 11 and 12. On NestJS 10, install a compatible scheduler as well:
+
+```bash
+npm install nest-pingbot @nestjs/schedule@6
+```
+
 ## Usage 🚀
 
 ### Module Registration
