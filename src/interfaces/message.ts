@@ -46,15 +46,15 @@ interface MessageOptions {
 }
 
 export {
+	AnyBlock,
 	// ? Message types
 	Block,
-	AnyBlock,
-	KnownBlock,
+	type DiscordMessageOptions,
 	EmbedData,
+	KnownBlock,
 	MessageAttachment,
 	// ? Message options
 	type MessageOptions,
-	type SlackMessageOptions,
-	type DiscordMessageOptions,
 	type ScheduleOptions,
+	type SlackMessageOptions,
 };
