@@ -5,12 +5,17 @@ on:
     tags:
       - "v*.*.*" # Trigger the workflow when a version tag is pushed
 
+permissions:
+  contents: write # Required to create the GitHub release
+
 jobs:
   validate-and-publish:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # Release notes need the full history
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -43,3 +48,31 @@ jobs:
           npm publish --access public --tag latest
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Generate Release Notes
+        run: |
+          # List every commit since the previous version tag
+          PREVIOUS_TAG=$(git describe --tags --abbrev=0 --match "v*" "$GITHUB_REF_NAME^" 2>/dev/null || true)
+          {
+            echo "# Nest-Pingbot ⚡ $GITHUB_REF_NAME"
+            echo
+            echo "## Changes 🔧"
+            echo
+            git log --no-merges --pretty="- %s" "${PREVIOUS_TAG:+$PREVIOUS_TAG..}$GITHUB_REF_NAME" | awk '!seen[$0]++'
+            echo
+            echo "## Installation 📦"
+            echo
+            echo "\`\`\`bash"
+            echo "npm install nest-pingbot@${GITHUB_REF_NAME#v}"
+            echo "\`\`\`"
+            if [ -n "$PREVIOUS_TAG" ]; then
+              echo
+              echo "**Full Changelog**: https://github.com/$GITHUB_REPOSITORY/compare/$PREVIOUS_TAG...$GITHUB_REF_NAME"
+            fi
+          } > release-notes.md
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: ${{ github.ref_name }}
+          body_path: release-notes.md
